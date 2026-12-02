@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist - Search Movies</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js" defer></script>
+    <script src="search.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">Movie Watchlist</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html" class="active" aria-current="page">Search Movies</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="ratings.html">My Ratings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+
+            <!-- Navigation Search Form -->
+            <form class="search-form" action="search.html" method="get">
+
+                <input type="search"
+                       id="nav-search"
+                       name="query"
+                       placeholder="Search movies..."
+                       aria-label="Search movies"
+                       required>
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Search Movies Section -->
+        <section class="movie-search">
+
+            <h1>Search Movies</h1>
+
+            <form id="movie-search-form" action="search.html" method="get">
+
+                <!-- Movie Search Input -->
+                <div class="search-input">
+
+                    <input type="search"
+                           id="movie-search"
+                           name="query"
+                           placeholder="Enter movie title..."
+                           aria-label="Enter movie title">
+
+                    <button type="submit">Search</button>
+
+                </div>
+
+                <!-- Search Filters -->
+                <div class="search-filters">
+
+                    <!-- Genre Filter -->
+                    <select id="genre-filter"
+                            name="genre"
+                            aria-label="Filter by genre">
+
+                        <option value="">All Genres</option>
+                        <option value="28">Action</option>
+                        <option value="12">Adventure</option>
+                        <option value="16">Animation</option>
+                        <option value="35">Comedy</option>
+                        <option value="80">Crime</option>
+                        <option value="18">Drama</option>
+                        <option value="14">Fantasy</option>
+                        <option value="27">Horror</option>
+                        <option value="10749">Romance</option>
+                        <option value="878">Science Fiction</option>
+                        <option value="53">Thriller</option>
+
+                    </select>
+
+                    <!-- Year Filter -->
+                    <select id="year-filter"
+                            name="year"
+                            aria-label="Filter by release year">
+
+                        <option value="">All Years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2014">2014</option>
+                        <option value="2010">2010</option>
+                        <option value="2008">2008</option>
+
+                    </select>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Search Results Section -->
+        <section class="search-results">
+
+            <h2>Search Results</h2>
+
+            <p id="search-message" role="status"></p>
+
+            <div class="movie-container" id="movie-results">
+
+                <!-- Movie 1: Interstellar -->
+                <article class="movie-card" data-movie-id="157336">
+
+                    <img src="images/interstellar.jpg"
+                         alt="Interstellar movie poster">
+
+                    <h3>Interstellar</h3>
+
+                    <p>2014 | Sci-Fi | ★ 8.7/10</p>
+
+                    <a href="details.html?id=157336" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Movie 2: The Dark Knight -->
+                <article class="movie-card" data-movie-id="155">
+
+                    <img src="images/dark-knight.jpg"
+                         alt="The Dark Knight movie poster">
+
+                    <h3>The Dark Knight</h3>
+
+                    <p>2008 | Action | ★ 9.0/10</p>
+
+                    <a href="details.html?id=155" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Movie 3: Inception -->
+                <article class="movie-card" data-movie-id="27205">
+
+                    <img src="images/inception.jpg"
+                         alt="Inception movie poster">
+
+                    <h3>Inception</h3>
+
+                    <p>2010 | Sci-Fi | ★ 8.8/10</p>
+
+                    <a href="details.html?id=27205" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Movie 4: Deadpool and Wolverine -->
+                <article class="movie-card" data-movie-id="533535">
+
+                    <img src="images/deadpool.jpg"
+                         alt="Deadpool and Wolverine movie poster">
+
+                    <h3>Deadpool &amp; Wolverine</h3>
+
+                    <p>2024 | Action | ★ 7.9/10</p>
+
+                    <a href="details.html?id=533535" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Movie 5: Gladiator II -->
+                <article class="movie-card" data-movie-id="558449">
+
+                    <img src="images/gladiator.jpg"
+                         alt="Gladiator II movie poster">
+
+                    <h3>Gladiator II</h3>
+
+                    <p>2024 | Action | ★ 7.2/10</p>
+
+                    <a href="details.html?id=558449" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <!-- Movie 6: Dune Part Two -->
+                <article class="movie-card" data-movie-id="693134">
+
+                    <img src="images/dune.jpg"
+                         alt="Dune Part Two movie poster">
+
+                    <h3>Dune: Part Two</h3>
+
+                    <p>2024 | Sci-Fi | ★ 8.5/10</p>
+
+                    <a href="details.html?id=693134" class="details-btn">
+                        View Details
+                    </a>
+
+                    <div class="movie-actions">
+
+                        <button type="button" class="watchlist-btn">
+                            + Watchlist
+                        </button>
+
+                        <button type="button" class="favourite-btn">
+                            ♡ Favourites
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- Load More Movies -->
+            <div class="load-more-container">
+
+                <button type="button" id="load-more-btn">
+                    Load More Movies
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- Column 1: Website Information -->
+            <div class="footer-section">
+
+                <h3>Movie Watchlist</h3>
+
+                <p>Your ultimate movie companion</p>
+
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-section">
+
+                <h3>Quick Links</h3>
+
+                <p>
+                    <a href="index.html">Home</a> |
+                    <a href="search.html">Search</a> |
+                    <a href="watchlist.html">My Watchlist</a>
+                </p>
+
+                <p>
+                    <a href="favourites.html">Favourites</a> |
+                    <a href="ratings.html">My Ratings</a>
+                </p>
+
+            </div>
+
+            <!-- Column 3: Information -->
+            <div class="footer-section">
+
+                <h3>Information</h3>
+
+                <a href="about.html">About Us</a>
+
+            </div>
+
+            <!-- Column 4: Copyright -->
+            <div class="footer-section">
+
+                <p>&copy; 2026 Movie Watchlist</p>
+
+                <p>All rights reserved.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
