@@ -1,0 +1,447 @@
+/* General website styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #ffc107;
+}
+
+/* Header */
+
+header {
+    background-color: #1c1c1c;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #ffc107;
+}
+
+header h1 {
+    color: #ffc107;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* Navigation */
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #ffffff;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #ffc107;
+    color: #121212;
+}
+
+/* Header search bar */
+
+header form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+header input {
+    width: 350px;
+    max-width: 100%;
+}
+
+/* Main content */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    flex: 1;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+section h2 {
+    color: #ffc107;
+}
+
+/* Home page hero section */
+
+.hero {
+    background: linear-gradient(135deg, #292929, #181818);
+    padding: 70px 25px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #333333;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #dddddd;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+
+button,
+.discover-btn {
+    display: inline-block;
+    background-color: #ffc107;
+    color: #121212;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover,
+.discover-btn:hover {
+    background-color: #e0a800;
+}
+
+button[type="reset"] {
+    background-color: #444444;
+    color: #ffffff;
+}
+
+button[type="reset"]:hover {
+    background-color: #555555;
+}
+
+/* Forms and input fields */
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #292929;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+input::placeholder {
+    color: #aaaaaa;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #ffc107;
+    border-color: #ffc107;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Search, favourites and ratings sections */
+
+.search-section,
+.favourites-section,
+.rating-section {
+    background-color: #1e1e1e;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #333333;
+}
+
+.search-section input,
+.search-section select,
+.favourites-section input,
+.favourites-section select,
+.rating-section input[type="text"],
+.rating-section select,
+.rating-section textarea {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.search-section button,
+.rating-section button {
+    margin-top: 15px;
+    margin-right: 8px;
+}
+
+/* Search results controls */
+
+.results-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.results-controls label {
+    margin: 0;
+}
+
+/* Movie card layout */
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.movie-card {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 15px;
+    transition: transform 0.2s;
+}
+
+.movie-card:hover {
+    transform: translateY(-4px);
+    border-color: #ffc107;
+}
+
+.movie-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.movie-card h3 {
+    color: #ffc107;
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.movie-card p {
+    color: #cccccc;
+}
+
+.movie-card button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Favourites page */
+
+#favouritesCount {
+    color: #cccccc;
+}
+
+#emptyFavourites,
+#emptyRatings {
+    text-align: center;
+    color: #bbbbbb;
+    background-color: #1e1e1e;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.favourites-results .discover-btn {
+    margin-top: 15px;
+}
+
+.remove-btn,
+.delete-btn {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+.remove-btn:hover,
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+
+/* Ratings page */
+
+fieldset {
+    border: 1px solid #555555;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+legend {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    margin: 5px 15px 5px 0;
+    gap: 6px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #ffc107;
+    cursor: pointer;
+}
+
+#ratingsCount,
+#averageRating {
+    background-color: #1e1e1e;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+/* jQuery validation error styling */
+
+label.error {
+    color: #ff7777;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+input.error,
+select.error,
+textarea.error {
+    border-color: #ff7777;
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 4px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #1c1c1c;
+    color: #cccccc;
+    text-align: center;
+    padding: 20px;
+    border-top: 2px solid #ffc107;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Tablet responsive layout */
+
+@media screen and (max-width: 768px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main {
+        width: 94%;
+    }
+}
+
+/* Mobile responsive layout */
+
+@media screen and (max-width: 480px) {
+
+    nav ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    nav a {
+        display: block;
+    }
+
+    header form {
+        flex-direction: column;
+    }
+
+    header input {
+        width: 100%;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .movie-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-section,
+    .favourites-section,
+    .rating-section {
+        padding: 15px;
+    }
+
+    .results-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}

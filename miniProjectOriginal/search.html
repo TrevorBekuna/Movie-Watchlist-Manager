@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Movies - Movie Watchlist Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Movie Watchlist Manager</h1>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Search Movies</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="ratings.html">My Ratings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="search-section">
+            <h2>Search Movies</h2>
+            <p>Find and discover your favourite movies.</p>
+
+            <form id="searchForm">
+
+                <label for="movieSearch">Movie Title</label>
+                <input type="search" id="movieSearch" name="query" placeholder="Enter movie title..." required>
+
+                <label for="genre">Genre</label>
+                <select id="genre" name="genre">
+                    <option value="">All Genres</option>
+                    <option value="action">Action</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="drama">Drama</option>
+                    <option value="horror">Horror</option>
+                    <option value="romance">Romance</option>
+                    <option value="thriller">Thriller</option>
+                    <option value="animation">Animation</option>
+                    <option value="science-fiction">Science Fiction</option>
+                </select>
+
+                <label for="year">Release Year</label>
+                <input type="number" id="year" name="year" placeholder="Enter year" min="1888" max="2026">
+
+                <button type="submit">Search</button>
+                <button type="reset">Clear Filters</button>
+
+            </form>
+
+        </section>
+
+
+        <section class="results-section">
+            <h2>Search Results</h2>
+
+            <div class="results-controls">
+
+                <p id="resultsCount">0 movies found</p>
+
+                <label for="sortMovies">Sort by:</label>
+                <select id="sortMovies">
+                    <option value="default">Default</option>
+                    <option value="title">Title (A-Z)</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+
+            </div>
+
+            <div class="movie-container" id="searchResults">
+
+            </div>
+
+            <button type="button" id="loadMore" hidden>
+                Load More
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>&copy; 2026 Movie Watchlist Manager. All rights reserved.</p>
+    </footer>
+
+        <script src="js/config.js"></script>
+        <script src="js/script.js"></script>
+        
+
+</body>
+
+</html>
