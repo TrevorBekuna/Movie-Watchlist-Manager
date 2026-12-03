@@ -64,7 +64,7 @@ data.results.forEach(movie => {
 
     const favouriteButton = document.createElement("button");
     favouriteButton.type = "button";
-    favouriteButton.textContent = "+ Favourite";
+    favouriteButton.textContent = "♡ Favourite";
     favouriteButton.className = "favourite-btn";
 
     favouriteButton.addEventListener("click", () => {
@@ -99,5 +99,11 @@ function loadRecentMovies() {
         poster.src = `${IMAGE_URL}${movie.poster_path}`;
         poster.alt = movie.title;
         card.appendChild(poster);
+
+        const header = document.createElement("h3");
+        header.textContent = movie.title;
+        card.appendChild(header);
+        recentMovies.appendChild(card);
 });
 }
+loadRecentMovies();
