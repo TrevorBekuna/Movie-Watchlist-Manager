@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favourites - Movie Watchlist Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    <header>
+        <h1>Movie Watchlist Manager</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Search Movies</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="favourites.html" aria-current="page">Favourites</a></li>
+                <li><a href="ratings.html">My Ratings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+         <form action="search.html" method="get">
+            <input type="search" name="query"
+                   placeholder="Search movies..."
+                   aria-label="Search movies" required>
+            <button type="submit">Search</button>
+        </form>
+    </header>
+    <main>
+        <!-- Favourites controls -->
+        <section class="favourites-section">
+            <h2>My Favourites</h2>
+            <p>View and manage all your favourite movies in one place.</p>
+
+
+            
+           
+
+        </section>
+
+         <!-- Favourite movies -->
+    <section class="favourites-results">
+        <h2>Favourite Movies (<span id="favouritesCount">0</span>)</h2>
+
+         <label for="sortFavourites">Sort by:</label>
+            <select id="sortFavourites">
+                <option value="recent">Recently Added</option>
+                <option value="title">Title (A-Z)</option>
+                <option value="rating">Highest Rated</option>
+                
+            </select>
+
+        
+
+        <!-- Movies will be displayed using JavaScript -->
+        <div class="movie-container" id="favouriteMovies">
+        </div>
+        <p id="savedMoviesCount">showing 0 saved movies</p>
+
+        <!-- Empty favourites message -->
+        <p id="emptyFavourites">
+            You have not added any favourite movies yet.
+        </p>
+
+        
+    </section>
+
+    <section>
+    <p>Looking for more movies?</p>
+    <a href="search.html" class="discover-btn">
+        Discover Movies
+    </a>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section ">
+            <h3>About</h3>
+            <p>This is a simple movie watchlist manager application that allows users to search for movies, add them to their watchlist, mark favourites, and rate them.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+        <a href="index.html">Home</a> |
+        <a href="search.html">Search</a> |
+        <a href="watchlist.html">My Watchlist</a>
+        <br>
+        <a href="favourites.html">Favourites</a> |
+        <a href="ratings.html">My Ratings</a>
+        </div>
+
+
+         <div class="footer-section">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 Movie Watchlist</p>
+        <p>All rights reserved.</p>
+    </div>
+
+    </footer>
+    
+        <script src="js/config.js"></script>
+        <script src="js/script.js"></script>
+        
+</body>
+
+</html>

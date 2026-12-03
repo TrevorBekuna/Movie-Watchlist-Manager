@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ratings - Movie Watchlist Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+     <header>
+            <h1>Movie Watchlist Manager</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Search Movies</a></li>
+                    <li><a href="watchlist.html">My Watchlist</a></li>
+                    <li><a href="favourites.html">Favourites</a></li>
+                    <li><a href="ratings.html" aria-current="page">My Ratings</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+
+             <form action="search.html" method="get">
+                <input type="search" name="query"
+                       placeholder="Search movies..."
+                       aria-label="Search movies" required>
+                <button type="submit">Search</button>
+            </form>
+        </header>
+    <main>
+           <!-- Add a movie rating -->
+    <section class="rating-section">
+        <h2>Add a Movie Rating</h2>
+
+        <form id="ratingForm">
+
+            <!-- Movie title -->
+            <label for="movieTitle">Movie Title:</label>
+            <input type="text" id="movieTitle"
+                   name="movieTitle" required>
+
+            <!-- Movie genre -->
+            <label for="ratingGenre">Genre:</label>
+            <select id="ratingGenre" name="ratingGenre" required>
+                <option value="">Select Genre</option>
+                <option value="action">Action</option>
+                <option value="comedy">Comedy</option>
+                <option value="drama">Drama</option>
+                <option value="horror">Horror</option>
+                <option value="romance">Romance</option>
+                <option value="thriller">Thriller</option>
+                <option value="animation">Animation</option>
+                <option value="science-fiction">Science Fiction</option>
+            </select>
+
+            <!-- Movie rating -->
+            <fieldset>
+                <legend>Rating:</legend>
+
+                <label>
+                    <input type="radio" name="rating" value="1" required> 1
+                </label>
+
+                <label>
+                    <input type="radio" name="rating" value="2"> 2
+                </label>
+
+                <label>
+                    <input type="radio" name="rating" value="3"> 3
+                </label>
+
+                <label>
+                    <input type="radio" name="rating" value="4"> 4
+                </label>
+
+                <label>
+                    <input type="radio" name="rating" value="5"> 5
+                </label>
+            </fieldset>
+
+            <!-- Movie review -->
+            <label for="movieReview">Your Review:</label>
+            <textarea id="movieReview" name="movieReview"
+                      rows="5" required></textarea>
+
+            <!-- Recommendation -->
+            <label>
+                <input type="checkbox" id="recommendMovie"
+                       name="recommendMovie">
+                I would recommend this movie
+            </label>
+
+            <button type="submit">Submit Rating</button>
+            <button type="reset">Clear Form</button>
+
+        </form>
+    </section>
+
+    <!-- Saved movie ratings -->
+    <section class="ratings-results">
+        <h2>My Movie Ratings</h2>
+
+        <p id="ratingsCount">Total Ratings: 0</p>
+        <p id="averageRating">Average Rating: N/A</p>
+
+        <label for="sortRatings">Sort by:</label>
+        <select id="sortRatings">
+            <option value="default">Default</option>
+            <option value="highest">Highest Rated</option>
+            <option value="lowest">Lowest Rated</option>
+            <option value="title">Title (A-Z)</option>
+            <option value="recent">Recently Added</option>
+        </select>
+
+        <!-- Ratings displayed using JavaScript -->
+        <div class="movie-container" id="ratedMovies"></div>
+
+        <p id="emptyRatings">No movie ratings added yet.</p>
+    </section>
+    </main>
+    
+    <footer class="footer">
+    <div class="footer-section">
+        <h3>Movie Watchlist</h3>
+        <p>Your ultimate movie companion</p>
+    </div>
+
+    <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a> |
+        <a href="search.html">Search</a> |
+        <a href="watchlist.html">My Watchlist</a>
+        <br>
+        <a href="favourites.html">Favourites</a> |
+        <a href="ratings.html">My Ratings</a>
+    </div>
+
+    <div class="footer-section">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 Movie Watchlist</p>
+        <p>All rights reserved.</p>
+    </div>
+</footer>
+
+    
+         <script src="js/config.js"></script>
+         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.21.0/dist/jquery.validate.min.js"></script>
+<script src="js/script.js"></script>
+        
+</body>
+</html>

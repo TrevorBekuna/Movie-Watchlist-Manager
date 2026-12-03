@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    <header>
+        <h1>Movie Watchlist Manager</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search.html">Search Movies</a></li>
+                <li><a href="watchlist.html" aria-current="page">My Watchlist</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="ratings.html">My Ratings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+         <form action="search.html" method="get">
+            <input type="search" name="query"
+                   placeholder="Search movies..."
+                   aria-label="Search movies" required>
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main><h2>My Watchlist</h2><p id="watchlistCount"></p><label for="sortWatchlist">Sort by</label><select id="sortWatchlist"><option value="recent">Recently Added</option><option value="title">Title (A-Z)</option><option value="rating">Highest Rated</option></select><div id="watchlistMovies" class="movie-container"></div><p id="emptyWatchlist">Your watchlist is empty.</p><a class="discover-btn" href="search.html">Discover Movies</a></main><footer class="footer">
+    <div class="footer-section">
+        <h3>Movie Watchlist</h3>
+        <p>Your ultimate movie companion</p>
+    </div>
+
+    <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a> |
+        <a href="search.html">Search</a> |
+        <a href="watchlist.html">My Watchlist</a>
+        <br>
+        <a href="favourites.html">Favourites</a> |
+        <a href="ratings.html">My Ratings</a>
+    </div>
+
+    <div class="footer-section">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 Movie Watchlist</p>
+        <p>All rights reserved.</p>
+    </div>
+</footer>
+
+        <script src="js/config.js"></script>
+        <script src="js/script.js"></script>
+        
+</body>
+
+</html>

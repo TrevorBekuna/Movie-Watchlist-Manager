@@ -1,0 +1,4 @@
+# Movie Watchlist Manager — AI-assisted version
+This private local-testing ZIP restores your original js/config.js. Do not upload or commit that file. For public distribution use config.example.js instead and configure a key locally. Open index.html with VS Code Live Server. Internet access is required for TMDB and optional jQuery validation. Saved lists and ratings are stored in the browser. The original ZIP was not changed.
+
+AI changes: reusable cards, genre labels, saved states, missing Watchlist page, dynamic Movie Details, About main section, search filters and pagination, rating CRUD, responsive styling and validation integration. Watchlist was created by AI because it was absent from the uploaded original. Search genre filtering applies to loaded results only. Live API and browser testing remain necessary. Review all changes and acknowledge them in coursework.
