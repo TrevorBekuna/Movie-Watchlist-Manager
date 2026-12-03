@@ -30,7 +30,7 @@ const featuredMovies = document.getElementById("featuredMovies");
 if (!featuredMovies) return;
 const data = await fetchMovies("/movie/popular", { language: "en-US" });
 
-console.log(data.results);
+console.log(data.results); 
 
 data.results.slice(0, 3).forEach(movie => {
     const card = document.createElement("article");
