@@ -23,15 +23,16 @@ async function fetchMovies(endpoint, parameters) {
     const data = await response.json();
     return data;
 }
-
+    
 async function loadFeaturedMovies() {
 
 const featuredMovies = document.getElementById("featuredMovies");
 if (!featuredMovies) return;
-const data = await fetchMovies("/movie/now_playing", { language: "en-US" });
+const data = await fetchMovies("/movie/popular", { language: "en-US" });
 
 console.log(data.results);
-data.results.forEach(movie => {
+
+data.results.slice(0, 3).forEach(movie => {
     const card = document.createElement("article");
     card.className = "movie-card";
 
@@ -43,6 +44,20 @@ data.results.forEach(movie => {
     const header = document.createElement("h3");
     header.textContent = movie.title;
     card.appendChild(header);
+
+    const year = document.createElement("p");
+    year.textContent = movie.release_date ? movie.release_date.slice(0, 4) : "Unknown year";
+    card.appendChild(year);
+
+    const rating = document.createElement("p");
+    rating.textContent = movie.vote_average.toFixed(1) + "/10";
+    card.appendChild(rating);
+
+    const details = document.createElement("a");
+    details.textContent = "View Details";
+    details.href = `details.html?id=${movie.id}`;
+    details.className = "details-btn";
+    card.appendChild(details);
 
     const actions = document.createElement("div");
     actions.className = "movie-actions";
@@ -86,12 +101,13 @@ data.results.forEach(movie => {
 }
 loadFeaturedMovies();
 
-function loadRecentMovies() {
+async function loadRecentMovies()  {
     const recentMovies = document.getElementById("recentMovies");
     if (!recentMovies) return;
-    const recent = watchlist.slice(-6).reverse();
+    recentMovies.innerHTML = "";
+    const data = await fetchMovies("/movie/now_playing", { language: "en-US" });
 
-    recent.forEach(movie => {
+    data.results.slice(0, 3).forEach(movie =>  {
         const card = document.createElement("article");
         card.className = "movie-card";
 
