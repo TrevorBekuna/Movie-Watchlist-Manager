@@ -27,6 +27,7 @@ async function fetchMovies(endpoint, parameters) {
 async function loadFeaturedMovies() {
 
 const featuredMovies = document.getElementById("featuredMovies");
+if (!featuredMovies) return;
 const data = await fetchMovies("/movie/now_playing", { language: "en-US" });
 
 console.log(data.results);
@@ -34,10 +35,69 @@ data.results.forEach(movie => {
     const card = document.createElement("article");
     card.className = "movie-card";
 
+    const poster = document.createElement("img");
+    poster.src = `${IMAGE_URL}${movie.poster_path}`;
+    poster.alt = movie.title;
+    card.appendChild(poster);
+
     const header = document.createElement("h3");
     header.textContent = movie.title;
     card.appendChild(header);
+
+    const actions = document.createElement("div");
+    actions.className = "movie-actions";
+
+    const watchlistButton = document.createElement("button");
+    watchlistButton.type = "button";
+    watchlistButton.textContent = "+ Watchlist";
+    watchlistButton.className = "watchlist-btn";
+
+    watchlistButton.addEventListener("click", () => {
+        if (watchlist.some(item => item.id === movie.id)) {
+        alert("Movie is already in your watchlist!");
+        return;
+}
+        watchlist.push(movie);
+        saveData();
+        alert("Movie added to watchlist!");
+    });
+
+    const favouriteButton = document.createElement("button");
+    favouriteButton.type = "button";
+    favouriteButton.textContent = "+ Favourite";
+    favouriteButton.className = "favourite-btn";
+
+    favouriteButton.addEventListener("click", () => {
+        if (favourites.some(item => item.id === movie.id)) {
+            alert("Movie is already in your favourites!");
+            return;
+        }
+        favourites.push(movie);
+        saveData();
+        alert("Movie added to favourites!");
+    });
+
+    actions.appendChild(watchlistButton);
+    actions.appendChild(favouriteButton);
+    card.appendChild(actions);
+
     featuredMovies.appendChild(card);
 });
 }
 loadFeaturedMovies();
+
+function loadRecentMovies() {
+    const recentMovies = document.getElementById("recentMovies");
+    if (!recentMovies) return;
+    const recent = watchlist.slice(-6).reverse();
+
+    recent.forEach(movie => {
+        const card = document.createElement("article");
+        card.className = "movie-card";
+
+        const poster = document.createElement("img");
+        poster.src = `${IMAGE_URL}${movie.poster_path}`;
+        poster.alt = movie.title;
+        card.appendChild(poster);
+});
+}
