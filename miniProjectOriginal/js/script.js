@@ -123,3 +123,125 @@ async function loadRecentMovies()  {
 });
 }
 loadRecentMovies();
+
+function loadFavourites() {
+    const favouriteMovies = document.getElementById("favouriteMovies");
+    if (!favouriteMovies) return;
+    favouriteMovies.innerHTML = "";
+    document.getElementById("favouritesCount").textContent = favourites.length;
+
+document.getElementById("savedMoviesCount").textContent =
+    `Showing ${favourites.length} saved movies`;
+
+document.getElementById("emptyFavourites").hidden = favourites.length > 0;
+
+const sortBy = document.getElementById("sortFavourites").value;
+let sortedMovies = [...favourites];
+
+if (sortBy === "recent") {
+    sortedMovies.reverse();
+} else if (sortBy === "title") {
+    sortedMovies.sort((a, b) => a.title.localeCompare(b.title));
+} else if (sortBy === "rating") {
+    sortedMovies.sort((a, b) => b.vote_average - a.vote_average);
+}
+
+sortedMovies.forEach(movie => {
+    const card = document.createElement("article");
+    card.className = "movie-card";
+
+    const poster = document.createElement("img");
+    poster.src = `${IMAGE_URL}${movie.poster_path}`;
+    poster.alt = movie.title;
+    card.appendChild(poster);
+
+    const header = document.createElement("h3");
+    header.textContent = movie.title;
+    card.appendChild(header);
+
+    const year = document.createElement("p");
+    year.textContent = movie.release_date ? movie.release_date.slice(0, 4) : "Unknown year";
+    card.appendChild(year);
+
+    const rating = document.createElement("p");
+    rating.textContent = movie.vote_average.toFixed(1) + "/10";
+    card.appendChild(rating);
+
+    const details = document.createElement("a");
+    details.textContent = "View Details";
+    details.href = `details.html?id=${movie.id}`;
+    details.className = "details-btn";
+
+    card.appendChild(details);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove from Favourites";
+    removeButton.className = "remove-btn";
+
+    removeButton.addEventListener("click", () => {
+        favourites = favourites.filter(item => item.id !== movie.id);
+        saveData();
+        loadFavourites();
+        });
+
+    card.appendChild(removeButton);
+        favouriteMovies.appendChild(card);
+    });
+}
+loadFavourites();
+
+const sortFavourites = document.getElementById("sortFavourites");
+
+if (sortFavourites) {
+    sortFavourites.addEventListener("change", loadFavourites);
+}
+
+let searchMovies = [];
+let currentPage = 1;
+
+async function searchForMovies() {
+    const query = document.getElementById("movieSearch").value.trim();
+    const year = document.getElementById("year").value;
+
+    if (!query) return;
+
+    const parameters = {
+        query: query,
+        language: "en-US",
+        page: currentPage
+    };
+
+    if (year) {
+        parameters.primary_release_year = year;
+    }
+
+    const data = await fetchMovies("/search/movie", parameters);
+    searchMovies = data.results;
+
+    displaySearchResults();
+}
+
+const searchForm = document.getElementById("searchForm");
+
+if (searchForm) {
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        currentPage = 1;
+        searchForMovies();
+    });
+}
+
+function displaySearchResults() {
+    const searchResults = document.getElementById("searchResults");
+    if (!searchResults) return;
+
+    searchResults.innerHTML = "";
+
+    document.getElementById("resultsCount").textContent =
+        `${searchMovies.length} movies found`;
+
+    searchMovies.forEach(movie => {
+
+    });
+}

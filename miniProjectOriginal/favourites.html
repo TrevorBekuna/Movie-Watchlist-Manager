@@ -32,45 +32,74 @@
         <!-- Favourites controls -->
         <section class="favourites-section">
             <h2>My Favourites</h2>
-            <p>Find and manage your favourite movies.</p>
+            <p>View and manage all your favourite movies in one place.</p>
 
 
-            <label for="favourite-search">Search Favourites:</label>
-            <input type="search" id="favourite-search" placeholder="Search your favourite movies...">
             
-            <label for="sortFavourites">Sort by:</label>
-            <select id="sortFavourites">
-                <option value="default">Default</option>
-                <option value="title">Title (A-Z)</option>
-                <option value="rating">Highest Rated</option>
-                <option value="recent">Recently Added</option>
-            </select>
+           
 
         </section>
 
          <!-- Favourite movies -->
     <section class="favourites-results">
-        <h2>Favourite Movies</h2>
+        <h2>Favourite Movies (<span id="favouritesCount">0</span>)</h2>
 
-        <p id="favouritesCount">0 favourite movies</p>
+         <label for="sortFavourites">Sort by:</label>
+            <select id="sortFavourites">
+                <option value="recent">Recently Added</option>
+                <option value="title">Title (A-Z)</option>
+                <option value="rating">Highest Rated</option>
+                
+            </select>
+
+        
 
         <!-- Movies will be displayed using JavaScript -->
         <div class="movie-container" id="favouriteMovies">
         </div>
+        <p id="savedMoviesCount"></p>
 
         <!-- Empty favourites message -->
         <p id="emptyFavourites">
             You have not added any favourite movies yet.
         </p>
 
-        <a href="search.html" class="discover-btn">
+        
+    </section>
+    <section>
+    <a href="search.html" class="discover-btn">
             Discover Movies
         </a>
-    </section>
+        </section> 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Movie Watchlist Manager. All rights reserved.</p>
+    <footer class="footer">
+        <div class="footer-section ">
+            <h3>About</h3>
+            <p>This is a simple movie watchlist manager application that allows users to search for movies, add them to their watchlist, mark favourites, and rate them.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+        <a href="index.html">Home</a> |
+        <a href="search.html">Search</a> |
+        <a href="watchlist.html">My Watchlist</a>
+        <br>
+        <a href="favourites.html">Favourites</a> |
+        <a href="ratings.html">My Ratings</a>
+        </div>
+
+
+         <div class="footer-section">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 Movie Watchlist</p>
+        <p>All rights reserved.</p>
+    </div>
+
     </footer>
     
         <script src="js/config.js"></script>
