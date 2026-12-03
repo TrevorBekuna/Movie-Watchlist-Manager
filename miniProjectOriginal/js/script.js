@@ -215,11 +215,19 @@ async function searchForMovies() {
     if (year) {
         parameters.primary_release_year = year;
     }
-
+//-----
     const data = await fetchMovies("/search/movie", parameters);
-    searchMovies = data.results;
 
-    displaySearchResults();
+if (currentPage === 1) {
+    searchMovies = data.results;
+} else {
+    searchMovies = searchMovies.concat(data.results);
+}
+
+document.getElementById("loadMore").hidden =
+    currentPage >= data.total_pages;
+
+displaySearchResults();
 }
 
 const searchForm = document.getElementById("searchForm");
@@ -238,10 +246,123 @@ function displaySearchResults() {
 
     searchResults.innerHTML = "";
 
-    document.getElementById("resultsCount").textContent =
-        `${searchMovies.length} movies found`;
+    const genre = document.getElementById("genre").value;
+const sortBy = document.getElementById("sortMovies").value;
 
-    searchMovies.forEach(movie => {
+let filteredMovies = [...searchMovies];
 
+if (genre) {
+    filteredMovies = filteredMovies.filter(movie =>
+        movie.genre_ids.includes(Number(genre))
+    );
+}
+
+if (sortBy === "title") {
+    filteredMovies.sort((a, b) => a.title.localeCompare(b.title));
+} else if (sortBy === "newest") {
+    filteredMovies.sort((a, b) => new Date(b.release_date) - new Date(a.release_date));
+} else if (sortBy === "oldest") {
+    filteredMovies.sort((a, b) => new Date(a.release_date) - new Date(b.release_date));
+} else if (sortBy === "rating") {
+    filteredMovies.sort((a, b) => b.vote_average - a.vote_average);
+}
+
+document.getElementById("resultsCount").textContent =
+    `${filteredMovies.length} movies found`;
+
+filteredMovies.forEach(movie => {
+
+    const card = document.createElement("article");
+    card.className = "movie-card";
+
+    const poster = document.createElement("img");
+    poster.src = `${IMAGE_URL}${movie.poster_path}`;
+    poster.alt = movie.title;
+    card.appendChild(poster);
+
+    const header = document.createElement("h3");
+    header.textContent = movie.title;
+    card.appendChild(header);
+
+    const year = document.createElement("p");
+    year.textContent = movie.release_date ? movie.release_date.slice(0, 4) : "Unknown year";
+    card.appendChild(year);
+
+    const rating = document.createElement("p");
+    rating.textContent = movie.vote_average.toFixed(1) + "/10";
+    card.appendChild(rating);
+
+    const details = document.createElement("a");
+    details.textContent = "View Details";
+    details.href = `details.html?id=${movie.id}`;
+    details.className = "details-btn";
+    card.appendChild(details);
+
+    const actions = document.createElement("div");
+    actions.className = "movie-actions";
+
+    const watchlistButton = document.createElement("button");
+    watchlistButton.type = "button";
+    watchlistButton.textContent = "+ Watchlist";
+    watchlistButton.className = "watchlist-btn";
+
+    watchlistButton.addEventListener("click", () => {
+        if (watchlist.some(item => item.id === movie.id)) {
+        alert("Movie is already in your watchlist!");
+        return;
+}
+        watchlist.push(movie);
+        saveData();
+        alert("Movie added to watchlist!");
+    });
+
+    const favouriteButton = document.createElement("button");
+    favouriteButton.type = "button";
+    favouriteButton.textContent = "♡ Favourite";
+    favouriteButton.className = "favourite-btn";
+
+    favouriteButton.addEventListener("click", () => {
+        if (favourites.some(item => item.id === movie.id)) {
+            alert("Movie is already in your favourites!");
+            return;
+        }
+        favourites.push(movie);
+        saveData();
+        alert("Movie added to favourites!");
+    });
+
+    actions.appendChild(watchlistButton);
+    actions.appendChild(favouriteButton);
+    card.appendChild(actions);
+    searchResults.appendChild(card);
+    });
+}
+const sortMovies = document.getElementById("sortMovies");
+
+if (sortMovies) {
+    sortMovies.addEventListener("change", displaySearchResults);
+}
+
+const genreFilter = document.getElementById("genre");
+
+if (genreFilter) {
+    genreFilter.addEventListener("change", displaySearchResults);
+}
+if (searchForm) {
+    searchForm.addEventListener("reset", () => {
+        searchMovies = [];
+        currentPage = 1;
+        document.getElementById("searchResults").innerHTML = "";
+        document.getElementById("resultsCount").textContent = "0 movies found";
+        document.getElementById("sortMovies").value = "default";
+        document.getElementById("loadMore").hidden = true;
+    });
+}
+const loadMore = document.getElementById("loadMore");
+
+if (loadMore) {
+    loadMore.addEventListener("click", () => {
+        currentPage++;
+        searchForMovies();
     });
 }
