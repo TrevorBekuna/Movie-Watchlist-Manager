@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+    <header>
+        <h1>Movie Watchlist Manager</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="search.html">Search Movies</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a href="favourites.html">Favourites</a></li>
+                <li><a href="ratings.html">My Ratings</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+
+         <form action="search.html" method="get">
+            <input type="search" name="query"
+                   placeholder="Search movies..."
+                   aria-label="Search movies" required>
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Your Next Favourite Movie Awaits</h2>
+
+            <p>Manage your movie watchlist, favourites, 
+                and ratings all in one place!</p>
+
+            <a href="search.html" class="discover-btn">
+                Discover Movies
+            </a>
+        </section>
+
+        <section class="featured">
+            <h2>Featured Movies</h2>
+
+            <div class="movie-container" id="featuredMovies">
+                <!-- Movies will be displayed using JavaScript -->
+            </div>
+        </section>
+
+        <section class="recent">
+            <h2>Recently Added</h2>
+
+            <div class="movie-container" id="recentMovies">
+                <!-- Recently added movies will appear here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+    <div class="footer-section">
+        <h3>Movie Watchlist</h3>
+        <p>Your ultimate movie companion</p>
+    </div>
+
+    <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a> |
+        <a href="search.html">Search</a> |
+        <a href="watchlist.html">My Watchlist</a>
+        <br>
+        <a href="favourites.html">Favourites</a> |
+        <a href="ratings.html">My Ratings</a>
+    </div>
+
+    <div class="footer-section">
+        <h4>Information</h4>
+        <a href="about.html">About Us</a>
+    </div>
+
+    <div class="footer-section">
+        <p>&copy; 2026 Movie Watchlist</p>
+        <p>All rights reserved.</p>
+    </div>
+</footer>
+
+        <script src="js/config.js"></script>
+        <script src="js/script.js"></script>
+        
+</body>
+
+</html>
